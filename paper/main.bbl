@@ -1,0 +1,33 @@
+\begin{thebibliography}{1}
+
+\bibitem{connelly2008rigidity}
+Robert Connelly.
+\newblock Rigidity of packings.
+\newblock {\em European Journal of Combinatorics}, 29(8):1862--1871, 2008.
+
+\bibitem{graham1995dense}
+Ronald~L. Graham and Boris~D. Lubachevsky.
+\newblock Dense packings of equal disks in an equilateral triangle: from 22 to 34 and beyond.
+\newblock {\em The Electronic Journal of Combinatorics}, 2(1):A1, 1995.
+
+\bibitem{melissen1993densest}
+Hans Melissen.
+\newblock Densest packings of congruent circles in an equilateral triangle.
+\newblock {\em The American Mathematical Monthly}, 100(10):916--925, 1993.
+
+\bibitem{oler1961inequality}
+Norman Oler.
+\newblock An inequality in the geometry of numbers.
+\newblock {\em Acta Mathematica}, 105(1--2):19--48, 1961.
+
+\bibitem{payan1997empilement}
+Charles Payan.
+\newblock Empilement de cercles \'egaux dans un triangle \'equilat\'eral \`a propos d'une conjecture d'{E}rd{\H{o}}s--{O}ler.
+\newblock {\em Discrete Mathematics}, 165--166:555--565, 1997.
+
+\bibitem{torquato2001multiplicity}
+Salvatore Torquato and Frank~H. Stillinger.
+\newblock Multiplicity of generation, selection, and classification procedures for jammed hard-particle packings.
+\newblock {\em The Journal of Physical Chemistry B}, 105(47):11849--11853, 2001.
+
+\end{thebibliography}

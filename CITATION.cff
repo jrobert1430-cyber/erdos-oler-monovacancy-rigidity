@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+title: "Universal Closed-Form Integer Self-Stresses, Strict Collective Jamming of Monovacancy Triangular Packings, and the Adjacent-Divacancy Dichotomy"
+message: "If you use this manuscript or exact verification suite, please cite it as below."
+type: software
+version: "1.0.0"
+date-released: "2026-12-07"
+license: Apache-2.0
+authors:
+  - given-names: Josh
+    family-names: Roberts
+repository-code: "https://github.com/jrobert1430-cyber/erdos-oler-monovacancy-rigidity"
+keywords:
+  - "Erdos-Oler conjecture"
+  - "circle packing"
+  - "equilateral triangle"
+  - "rigidity of packings"
+  - "collective jamming"
+  - "equilibrium self-stress"
+abstract: "Constructive closed-form strictly-positive integer equilibrium self-stress proving that every monovacancy triangular packing T_k \\ {v} (k >= 3, all v) in an equilateral triangle is strictly collectively jammed and a strict isolated local optimum, together with the exact 3*T_{k-1} adjacent-divacancy jamming dichotomy and exact rational shrinking certificates for T_k - 2 (k = 6..9)."

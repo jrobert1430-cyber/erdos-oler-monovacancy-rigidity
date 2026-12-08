@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "repository": "https://github.com/jrobert1430-cyber/erdos-oler-monovacancy-rigidity",
+  "status": "PASS",
+  "verified_utc": "2026-12-07T22:24:42Z",
+  "checks": {
+    "sympy_scaling_and_oler_series": "PASS",
+    "monovacancy_closed_form_self_stress_k3_to_20": "PASS (1536/1536 monovacancies strictly collectively jammed)",
+    "exact_rational_Tk_minus_2_certificates": {
+      "n19_T6m2": "s = 4.9919764217 < 5",
+      "n26_T7m2": "s = 5.9974187328 < 6",
+      "n34_T8m2": "s = 6.9999999273 < 7",
+      "n43_T9m2": "s = 7.9999985602 < 8"
+    },
+    "z3_qf_lra_monovacancy_k3_to_8": "PASS (0 shrinkable, 0 floppy, 100% strictly jammed)",
+    "z3_qf_lra_divacancy_shrinkable_k4_to_7": "PASS (0/45, 0/105, 0/210, 0/378 first-order shrinkable)"
+  },
+  "verifiers": [
+    "verify.py",
+    "verify_divacancy_z3.py"
+  ]
+}

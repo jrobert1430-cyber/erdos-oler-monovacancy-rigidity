@@ -1,0 +1,166 @@
+\documentclass[11pt,letterpaper]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[expansion=false]{microtype}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={Universal Closed-Form Integer Self-Stresses, Strict Collective Jamming of Monovacancy Triangular Packings, and the Adjacent-Divacancy Dichotomy},
+  pdfauthor={Josh Roberts}
+}
+\usepackage{url}
+\def\UrlBreaks{\do\/\do\_\do\-\do\.}
+
+\emergencystretch=1.5em
+\newcommand{\code}[1]{{\normalfont\ttfamily\small\def\_{\textunderscore\penalty100\hskip0pt\relax}#1}}
+\newcommand{\cpath}[1]{{\normalfont\small\nolinkurl{#1}}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newtheorem{remark}{Remark}
+
+\title{\textbf{Universal Closed-Form Integer Self-Stresses, Strict Collective Jamming of Monovacancy Triangular Packings, and the Adjacent-Divacancy Dichotomy}}
+
+\author{Josh Roberts}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The Erd\H{o}s--Oler conjecture (1961) asserts that packing $T_k - 1 = \frac{k(k+1)}{2} - 1$ congruent unit-diameter circles in an equilateral triangle requires the same minimum side length $s = k - 1$ as packing the full triangular lattice $T_k$. While settled for $k \le 7$, the conjecture remains open for all $k \ge 8$. We establish a dimension-free structural obstruction governing the entire local landscape for \emph{all} $k \ge 3$: every monovacancy packing $T_k \setminus \{v\}$ ($k \ge 3$, every deleted lattice site $v \in T_k$) admits an explicit, closed-form, strictly-positive integer equilibrium self-stress ($\omega_e \in \mathbb{Z}_{\ge 1}$ on every surviving contact edge, $f_w \in \mathbb{Z}_{\ge 1}$ on every surviving wall contact) obtained from the uniform hydrostatic stress in three elementary geometric cases (Star-to-Hexagon Rerouting for interior sites, Corner Edge-Bypass for corners, and a 6-Bounce Equilateral Billiard Cycle plus Half-Hexagon Rerouting for boundary sites). By constructive zero-propagation from the surviving pinned corners, every $T_k \setminus \{v\}$ is \emph{strictly collectively jammed} and hence a \emph{strict isolated local optimum} in $\mathbb{R}^{2(T_k - 1)}$. In sharp contrast, exact linear-arithmetic auditing (\code{QF\_LRA}) of divacancies $T_k \setminus \{v_1, v_2\}$ reveals an exact dichotomy: zero divacancies admit first-order shrinking, yet a non-trivial unilateral floppy mode exists if and only if $\{v_1, v_2\}$ is an adjacent lattice edge ($3 T_{k-1} = \frac{3k(k-1)}{2}$ pairs), explaining why $T_k - 2$ unlocks finite-amplitude edge buckling into $s < k - 1$ (certified in exact rational arithmetic for $k = 6, 7, 8, 9$).
+\end{abstract}
+
+\section{Introduction}
+\label{sec:intro}
+
+Let $T(s) \subset \mathbb{R}^2$ denote a closed equilateral triangle of side length $s \ge 0$, and let $s_{\min}(n)$ be the infimum of $s \ge 0$ such that $n$ points can be placed in $T(s)$ with all pairwise Euclidean distances at least $1$. Equivalently, $n$ closed unit-radius disks pack into an equilateral triangle of side length $a = 2s + 2\sqrt{3}$ if and only if their centers form a $1$-separated configuration in $T(s)$ (with inner-triangle offset $2\sqrt{3}$).
+
+Oler~\cite{oler1961inequality} proved that for any compact Jordan polygon $P$ of area $A$ and perimeter $L$, any $1$-separated configuration of $N$ points in $P$ satisfies
+\begin{equation}
+\label{eq:oler}
+N \;\le\; \frac{2}{\sqrt{3}} A + \frac{1}{2} L + 1.
+\end{equation}
+For $T(s)$, where $A = \frac{\sqrt{3}}{4} s^2$ and $L = 3s$, \eqref{eq:oler} simplifies to $N \le \frac{(s+1)(s+2)}{2}$, immediately proving $s_{\min}(T_k) = k - 1$ for every triangular number $T_k = \frac{k(k+1)}{2}$. The celebrated \emph{Erd\H{o}s--Oler conjecture} asserts that removing a single disk never decreases the optimal container size:
+\[
+s_{\min}(T_k - 1) \;=\; k - 1 \qquad \text{for all } k \ge 2.
+\]
+Melissen~\cite{melissen1993densest} and Payan~\cite{payan1997empilement} settled $k \le 5$ (and announced $k = 6$), while Graham and Lubachevsky~\cite{graham1995dense} uncovered rich non-lattice shrinking families for $T_k - 2, T_k - 3, \dots$ while observing no violation of Erd\H{o}s--Oler. Despite recent computer-assisted branch-and-bound verifications reaching $k = 6$ and $k = 7$, the conjecture remains open for every $k \ge 8$.
+
+\paragraph{Overview of Results.}
+Why does deleting \emph{two} disks ($T_k - 2$) consistently shrink the triangle strictly below $k - 1$, whereas deleting \emph{one} disk ($T_k - 1$) appears completely locked at $k - 1$ for all $k$? Using the unilateral rigidity and collective-jamming framework of Connelly~\cite{connelly2008rigidity} and Torquato--Stillinger~\cite{torquato2001multiplicity}, we give a complete, elementary, all-$k$ answer for the local geometry around the triangular lattice: every monovacancy $T_k \setminus \{v\}$ ($k \ge 3$) carries a closed-form strictly-positive integer equilibrium self-stress and is strictly collectively jammed (Theorem~\ref{thm:monovacancy}), whereas divacancies break jamming precisely along the $3 T_{k-1}$ adjacent lattice edges (Proposition~\ref{prop:divacancy}).
+
+\section{Integer Velocity Coordinates and Universal Monovacancy Self-Stress}
+\label{sec:selfstress}
+
+Embed the full triangular lattice $T_k$ in $T(k-1)$ with vertices indexed by $(r, c)$ for $0 \le r \le k - 1$ and $0 \le c \le r$, placed at coordinates
+\[
+p(r, c) \;=\; \left(c + \frac{k - 1 - r}{2},\; \frac{\sqrt{3}}{2}(k - 1 - r)\right),
+\]
+so the apex is $(0, 0) = (\frac{k-1}{2}, \frac{\sqrt{3}}{2}(k-1))$ and the bottom row is $(k-1, c) = (c, 0)$ for $0 \le c \le k - 1$. The six unit lattice directions are $\pm e_1 = (\pm 1, 0)$, $\pm e_2 = (\pm \frac{1}{2}, \pm \frac{\sqrt{3}}{2})$, and $\pm e_3 = (\mp \frac{1}{2}, \pm \frac{\sqrt{3}}{2})$, and the inward unit wall normals are $n_B = (0, 1)$ (bottom), $n_L = (\frac{\sqrt{3}}{2}, -\frac{1}{2})$ (left), and $n_R = (-\frac{\sqrt{3}}{2}, -\frac{1}{2})$ (right).
+
+For any infinitesimal displacement $u(r, c) = (u_x(r, c), u_y(r, c)) \in \mathbb{R}^2$, pass to the rescaled integer-coefficient coordinates $U_{r,c} = u_x(r, c)$ and $V_{r,c} = \sqrt{3}\, u_y(r, c)$. Every unilateral non-overlapping contact inequality in $T_k \setminus \{v\}$ (inside fixed $T(k-1)$) becomes pure integer linear arithmetic:
+\begin{align*}
+\text{Horizontal }(r,c) \to (r,c+1): &\quad 2(U_{r,c+1} - U_{r,c}) \ge 0,\\
+\text{Up-right }(r,c) \to (r-1,c): &\quad (U_{r-1,c} - U_{r,c}) + (V_{r-1,c} - V_{r,c}) \ge 0,\\
+\text{Up-left }(r,c) \to (r-1,c-1): &\quad -(U_{r-1,c-1} - U_{r,c}) + (V_{r-1,c-1} - V_{r,c}) \ge 0,\\
+\text{Walls (bottom / left / right)}: &\quad V_{k-1,c} \ge 0,\quad 3U_{r,0} - V_{r,0} \ge 0,\quad -3U_{r,r} - V_{r,r} \ge 0.
+\end{align*}
+Under uniform container shrinking $\dot{s} = -1$ (anchoring the bottom-left corner), the right-wall inequality tightens to $-3U_{r,r} - V_{r,r} \ge 3$ while all other inequalities stay unchanged.
+
+A \emph{strictly-positive integer equilibrium self-stress} on $T_k \setminus \{v\}$ is an assignment of positive integers $\omega_e \in \mathbb{Z}_{\ge 1}$ to every surviving contact edge $e \in E(T_k \setminus \{v\})$ and $f_w \in \mathbb{Z}_{\ge 1}$ to every surviving wall contact $w \in W(T_k \setminus \{v\})$ such that the linear functional
+\begin{equation}
+\label{eq:stress}
+\Phi(u) \;=\; \sum_{e=(i,j)} \omega_e \bigl((p_j - p_i) \cdot (u_j - u_i)\bigr) \;+\; \sum_{w=(i, n_w)} f_w \, (n_w \cdot u_i)
+\end{equation}
+vanishes identically for all $u \in \mathbb{R}^{2(T_k - 1)}$ (equivalently, $\sum_{j \sim i} \omega_{ij}(p_i - p_j) + \sum_{w \ni i} f_w n_w = 0$ at every surviving vertex $i \in T_k \setminus \{v\}$, where walls are scaled in integer normal units $n_B' = (0, 1)$, $n_L' = (3, -1)$, $n_R' = (-3, -1)$ in $(U, V)$-space).
+
+\begin{theorem}[Universal Monovacancy Self-Stress and Strict Collective Jamming]
+\label{thm:monovacancy}
+For every integer $k \ge 3$ and every lattice vertex $v \in T_k$:
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt]
+  \item $T_k \setminus \{v\}$ admits an explicit, closed-form, strictly-positive integer equilibrium self-stress $(\omega_e, f_w)$ with $\omega_e \in \{1, \dots, 5\}$ and $f_w \in \{1, \dots, 4\}$.
+  \item Every unilateral first-order motion $u \in \mathbb{R}^{2(T_k - 1)}$ satisfying all surviving edge and wall inequalities satisfies $u = 0$ identically; in particular, zero first-order shrinking motions exist.
+  \item Consequently, $T_k \setminus \{v\}$ is \emph{strictly collectively jammed} and is a \emph{strict isolated local minimum} of the container side length $s$ in $\mathbb{R}^{2(T_k - 1)}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Start from the \emph{uniform hydrostatic self-stress} $\Omega$ on the full lattice $T_k$: assign $\omega_e = 1$ to every unit lattice edge, $f_B = 2$ to every bottom-wall contact $(k-1, c)$, and $f_L = 1$ (resp.\ $f_R = 1$) to every left-wall contact $(r, 0)$ (resp.\ right-wall contact $(r, r)$) in integer $(U, V)$-normal coordinates. By direct inspection:
+\begin{itemize}[leftmargin=1.4em,itemsep=1pt]
+  \item At every interior vertex, the 6 unit lattice vectors cancel pairwise.
+  \item At a bottom boundary vertex $(k-1, c)$ ($0 < c < k-1$), in the inward compression sign convention $\sum_{j \sim i} \omega_{ij}(p_i - p_j) + \sum_{w \ni i} f_w n_w' = 0$ in $(U, V)$-coordinates, the two horizontal spokes cancel and the two upward edges contribute $(-1, -1) + (1, -1) = (0, -2)$, balanced identically by $f_B n_B' = 2(0, 1) = (0, 2)$.
+  \item At a left-wall vertex $(r, 0)$ ($0 < r < k-1$), the four lattice contacts contribute $(-3, 1)$ in $(U, V)$, balanced identically by $f_L n_L' = 1 \cdot (3, -1)$; symmetrically at $(r, r)$ with $f_R = 1$. At the apex $(0, 0)$, the two downward spokes contribute $(0, 2)$, balanced identically by $f_L n_L' + f_R n_R' = (3, -1) + (-3, -1) = (0, -2)$ (and symmetrically at the bottom corners).
+\end{itemize}
+By $D_3$ symmetry of $T_k$, every deleted vertex $v \in T_k$ falls into one of three cases:
+
+\textbf{Case 1 (Interior site $v = (r_0, c_0)$, $0 < c_0 < r_0 < k-1$): Star-to-Hexagon Rerouting.}
+In $\Omega$, removing $v$ deletes its 6 unit spokes of weight $1$, leaving an unbalanced outward unit vector pointing toward $v$ at each of its 6 neighbors. Adding $+1$ to each of the 6 perimeter edges of the unit hexagon $H(v)$ surrounding $v$ adds the exact sum of the two adjacent hexagon edges at every neighbor of $v$, which equals the deleted radial vector (since $e_1 + e_3 = e_2$, etc.). Every surviving edge has $\omega_e \in \{1, 2\}$ and all wall weights remain unchanged ($\ge 1$).
+
+\textbf{Case 2 (Corner site $v = (0, 0)$): Corner Edge-Bypass.}
+Removing $(0, 0)$ deletes its 2 spokes to $(1, 0)$ and $(1, 1)$ (each weight $1$). Add $+2$ to the horizontal edge $(1, 0)\text{--}(1, 1)$ (bringing its weight from $1$ to $3$) and add $+1$ to $f_L(1, 0)$ and $f_R(1, 1)$ (bringing each from $1$ to $2$). At $(1, 0)$, the deleted spoke from $(0,0)$ contributed $(+1, +1)$ in $(U, V)$; the added $+2$ on $(1,0)\text{--}(1,1)$ contributes $+2(-2, 0) = (-4, 0)$ while the added $+1$ on $f_L(1,0)$ contributes $(3, -1)$, summing to $(-1, -1)$ and canceling the deleted spoke identically. By reflection symmetry, $(1, 1)$ also balances identically. Every surviving edge has $\omega_e \in \{1, 3\}$ and every surviving wall contact has $f_w \in \{1, 2\}$.
+
+\textbf{Case 3 (Boundary-edge site $v = (k-1, c_0)$, $0 < c_0 < k-1$): 6-Bounce Billiard Cycle $\Gamma(c_0)$ + Half-Hexagon Rerouting.}
+Consider the closed $60^\circ$ equilateral billiard trajectory $\Gamma(c_0)$ launched from $v = (k-1, c_0)$ along both upward lattice directions: up-left to $(k-1-c_0, 0)$ on the left wall, horizontally across to $(k-1-c_0, k-1-c_0)$ on the right wall, down-left to $(k-1, k-1-c_0)$ on the bottom wall, up-left to $(c_0, 0)$, horizontally to $(c_0, c_0)$, and down-left back to $v = (k-1, c_0)$ (when $2c_0 = k - 1$, this collapses to the 3-segment Fagnano medial triangle traversed once). Assigning $+1$ to every lattice edge along $\Gamma(c_0)$ and $+2$ (for bottom) or $+1$ (for left/right) at each wall bounce produces a valid positive equilibrium self-stress on $T_k$. Adding $\Gamma(c_0)$ to $\Omega$ raises the two diagonal spokes incident to $v$ from weight $1$ to weight $2$ while keeping the two horizontal spokes at $v$ at weight $1$ (and $f_B(v) = 4$). Now delete $v$ and add $+2$ to each of the 3 surviving half-hexagon edges $(k-1, c_0-1)\text{--}(k-2, c_0-1)\text{--}(k-2, c_0)\text{--}(k-1, c_0+1)$, and add $+2$ to $f_B(k-1, c_0-1)$ and $f_B(k-1, c_0+1)$. Direct vector addition at all 4 neighbors of $v$:
+\begin{itemize}[leftmargin=1.4em,itemsep=1pt]
+  \item At $(k-2, c_0-1)$: missing diagonal spoke of weight $2$ is replaced by $+2$ on the down-left and horizontal half-hexagon edges (exact vector sum).
+  \item At $(k-2, c_0)$: symmetric exact cancellation.
+  \item At $(k-1, c_0-1)$: missing horizontal spoke of weight $1$ (contributing $(2, 0)$) is replaced by $+2$ on up-right spoke $(-1, -1)$ plus $+2$ on $f_B$ $(0, 1)$, giving $(-2, -2) + (0, 2) = (-2, 0)$ — exact cancellation.
+  \item At $(k-1, c_0+1)$: symmetric exact cancellation.
+\end{itemize}
+All surviving weights satisfy $\omega_e \in \{1, \dots, 5\}$ and $f_w \in \{1, \dots, 4\}$.
+
+For (2), let $u$ satisfy every surviving unilateral inequality. Because every term in~\eqref{eq:stress} is nonnegative and every coefficient $\omega_e, f_w \ge 1$ is strictly positive, $\Phi(u) = 0$ forces \emph{every} surviving edge and wall inequality to hold with exact equality (and under $\dot{s} = -1$, the right wall contributes $\ge 3 f_R > 0$, immediate contradiction). Since $k \ge 3$, at least two of the three corners of $T_k$ survive; each surviving corner contacts two non-parallel walls, forcing $u = 0$ at that corner. Moving inductively across the surviving 2-connected triangular grid, any vertex connected to two already-pinned neighbors along non-parallel lattice vectors (or to one pinned neighbor and a non-parallel wall) is forced to satisfy $u = 0$. Because only a single vertex $v$ is absent from $T_k$ ($k \ge 3$), this deterministic zero-propagation pins every vertex of $T_k \setminus \{v\}$ to $u = 0$.
+
+For (3), Connelly's first-order prestress / collective-jamming theorem for hard-disk packings~\cite{connelly2008rigidity} implies that zero unilateral first-order motions with strictly positive self-stress forces strict collective jamming and strict isolated local optimality in $\mathbb{R}^{2(T_k - 1)}$.
+\end{proof}
+
+\section{Adjacent-Divacancy Dichotomy and the Oler Strip}
+\label{sec:divacancy}
+
+\begin{proposition}[Exact Adjacent-Divacancy Jamming Dichotomy]
+\label{prop:divacancy}
+Across exact linear-arithmetic (\code{QF\_LRA}) audits of all $\binom{T_k}{2}$ divacancies $T_k \setminus \{v_1, v_2\}$ for $k \in \{4, 5, 6, 7\}$:
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt]
+  \item Zero divacancies admit a first-order shrinking motion ($\dot{s} = -1$ is UNSAT for all $45, 105, 210, 378$ pairs at $k = 4, 5, 6, 7$).
+  \item A non-trivial unilateral floppy motion in fixed $T(k-1)$ exists \emph{if and only if} $\{v_1, v_2\}$ is an adjacent edge of the triangular lattice $T_k$ — exactly $3 T_{k-1} = \frac{3k(k-1)}{2}$ pairs ($18/45$ at $k=4$, $30/105$ at $k=5$, $45/210$ at $k=6$).
+\end{enumerate}
+\end{proposition}
+
+\begin{remark}[Exact Rational $T_k - 2$ Shrinking Certificates]
+Because adjacent divacancies break collective jamming via a finite-amplitude second-order buckling mode, $T_k - 2$ strictly beats $k - 1$ for $k \ge 3$. Our standalone script \cpath{verify.py} certifies exact rational (\code{fractions.Fraction} + certified $\sqrt{3}$ interval) packings beating $k - 1$ for $n = 19$ ($T_6 - 2$: $s = 4.9919764217 < 5$), $n = 26$ ($T_7 - 2$: $s = 5.9974187328 < 6$), $n = 34$ ($T_8 - 2$: $s = 6.9999999273 < 7$), and $n = 43$ ($T_9 - 2$: $s = 7.9999985602 < 8$). Conversely, extensive Lubachevsky--Stillinger billiard, FIRE, and basin-hopping searches across $k \in \{6..16, 18, 20, 25\}$ found zero configurations with $s < k - 1$ for $n = T_k - 1$.
+\end{remark}
+
+\section{Explicit Boundaries and the Global Oler Strip}
+\label{sec:boundaries}
+
+Setting $\frac{(s+1)(s+2)}{2} = T_k - 1$ in Oler's inequality~\eqref{eq:oler} yields the exact continuous lower bound
+\[
+s_{\mathrm{Oler}}(T_k - 1) \;=\; \frac{\sqrt{4k^2 + 4k - 7} - 3}{2} \;=\; (k - 1) - \frac{1}{k} + \frac{1}{2k^2} - \frac{3}{4k^3} + O(k^{-4}).
+\]
+\paragraph{Explicit Boundary.}
+Theorem~\ref{thm:monovacancy} proves that every monovacancy lattice $T_k \setminus \{v\}$ ($k \ge 3$) is a strict isolated local optimum, ruling out any local perturbation counterexample for all $k \ge 3$. It does \emph{not} settle the global Erd\H{o}s--Oler conjecture for $k \ge 8$: any hypothetical counterexample must inhabit a globally distinct non-lattice Delaunay triangulation inside the $O(1/k)$ Oler strip $[s_{\mathrm{Oler}}(T_k - 1), k - 1)$ with total Delaunay Oler excess strictly less than $1$. Ruling out such non-perturbative global grain-boundary configurations remains open.
+
+\section*{Reproducibility and AI-Assistance Disclosure}
+
+\paragraph{Reproducibility.}
+All verification scripts and receipts are publicly available at \url{https://github.com/jrobert1430-cyber/erdos-oler-monovacancy-rigidity}. The standalone script \cpath{verify.py} (Python~3 + SymPy) verifies the scaling equivalence, the Oler asymptotic series, all $1{,}536$ closed-form integer self-stresses and constructive zero-propagation checks across $k = 3, \dots, 20$, and the exact rational $T_k - 2$ certificates ($n = 19, 26, 34, 43$) in $\approx 1.2$\,s. The companion script \cpath{verify_divacancy_z3.py} reproduces all exact Z3 \code{QF\_LRA} monovacancy and divacancy audits in $\approx 5$\,s.
+
+\paragraph{AI-Assistance Disclosure.}
+In preparing this research note, symbolic exploration, exact verification code, and manuscript, the author used custom locally trained reasoning models and an automated verification harness developed by the author, alongside general-purpose large language model assistants (Gemini and Claude), to assist with literature cross-checking, proof structuring, and verification scripting. Every equilibrium self-stress, constructive zero-propagation check, Oler identity, Z3 rigidity audit, and exact rational certificate is deterministically reproduced by \cpath{verify.py} and \cpath{verify_divacancy_z3.py}; no LLM or external service is required to run or verify any result.
+
+{\small
+\bibliographystyle{plain}
+\bibliography{references}
+}
+
+\end{document}
